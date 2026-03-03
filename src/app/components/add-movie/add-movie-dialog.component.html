@@ -1,0 +1,91 @@
+<h1 mat-dialog-title>Añadir película</h1>
+<mat-dialog-content>
+  <form
+    id="movie-add-form"
+    [formGroup]="movieForm"
+    (ngSubmit)="save()"
+    class="form-layout"
+  >
+    <mat-form-field>
+      <mat-label>Título</mat-label>
+      <input matInput formControlName="title" cdkFocusInitial />
+      @if (invalidField('title')) {
+        @if (movieForm.get('title')!.hasError('required')) {
+          <mat-error>El campo es obligatorio.</mat-error>
+        }
+      }
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Director/a</mat-label>
+      <input matInput formControlName="direction" />
+      @if (invalidField('direction')) {
+        @if (movieForm.get('direction')!.hasError('required')) {
+          <mat-error>El campo es obligatorio.</mat-error>
+        }
+      }
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Año de estreno</mat-label>
+      <input type="number" matInput formControlName="year" />
+      @if (invalidField('year')) {
+        @if (movieForm.get('year')!.hasError('required')) {
+          <mat-error>El campo es obligatorio.</mat-error>
+        }
+        @if (movieForm.get('year')!.hasError('min')) {
+          <mat-error>Debe ser superior a 1888.</mat-error>
+        }
+        @if (movieForm.get('year')!.hasError('max')) {
+          <mat-error>No puede superar el año actual.</mat-error>
+        }
+      }
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>País de origen</mat-label>
+      <input
+        type="text"
+        matInput
+        formControlName="country"
+        [matAutocomplete]="countryAuto"
+      />
+      @if (invalidField('country')) {
+        @if (movieForm.get('country')!.hasError('required')) {
+          <mat-error>El campo es obligatorio.</mat-error>
+        }
+      }
+      <mat-autocomplete #countryAuto="matAutocomplete">
+        @for (option of filteredCountries | async; track option) {
+          <mat-option [value]="option">{{ option }}</mat-option>
+        }
+      </mat-autocomplete>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Duración</mat-label>
+      <input matInput formControlName="duration" />
+      <span matTextSuffix>minutos</span>
+      @if (invalidField('duration')) {
+        @if (movieForm.get('duration')!.hasError('required')) {
+          <mat-error>El campo es obligatorio.</mat-error>
+        }
+        @if (movieForm.get('duration')!.hasError('min')) {
+          <mat-error>Debe ser superior a 1 minuto.</mat-error>
+        }
+      }
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Géneros</mat-label>
+      <input matInput formControlName="genre" />
+      <mat-hint>Valores separados por comas</mat-hint>
+      @if (invalidField('genre')) {
+        @if (movieForm.get('genre')!.hasError('required')) {
+          <mat-error>El campo es obligatorio.</mat-error>
+        }
+      }
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button matButton mat-dialog-close>Cancelar</button>
+  <button matButton="filled" type="submit" form="movie-add-form">
+    Guardar
+  </button>
+</mat-dialog-actions>

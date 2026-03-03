@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AddMovieComponent } from './add-movie.component';
+import { AddMovieDialogComponent } from './add-movie-dialog.component';
 
-describe('AddMovieComponent', () => {
-  let component: AddMovieComponent;
-  let fixture: ComponentFixture<AddMovieComponent>;
+describe('AddMovieDialogComponent', () => {
+  let component: AddMovieDialogComponent;
+  let fixture: ComponentFixture<AddMovieDialogComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AddMovieComponent],
+      imports: [AddMovieDialogComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(AddMovieComponent);
+    fixture = TestBed.createComponent(AddMovieDialogComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
