@@ -26,17 +26,15 @@ export class ApiService {
    * Además, se añade una latencia artificial de 750ms para simular el retardo real de una llamada HTTP.
    */
   public getData() {
-    return this._http
-      .get<
-        {
-          country: string;
-          direction: string;
-          duration: number;
-          genre: string[];
-          release_year: number;
-          title: string;
-        }[]
-      >('data.json')
-      .pipe(delay(750));
+    return this._http.get<ApiServiceMovie[]>('data.json').pipe(delay(750));
   }
+}
+
+export interface ApiServiceMovie {
+  title: string;
+  direction: string;
+  release_year: number;
+  genre: string[];
+  country: string;
+  duration: number;
 }
