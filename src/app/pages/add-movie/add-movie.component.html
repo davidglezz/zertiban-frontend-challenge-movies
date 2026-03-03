@@ -1,0 +1,48 @@
+<div class="container">
+  <h1>
+    <a matIconButton (click)="goBack()" aria-label="Go back to the movies list">
+      <mat-icon>arrow_back</mat-icon>
+    </a>
+    Añadir película
+  </h1>
+  <form [formGroup]="movieForm" (ngSubmit)="onSubmit()" class="form-layout">
+    <mat-form-field>
+      <mat-label>Título</mat-label>
+      <input matInput formControlName="title" />
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Director/a</mat-label>
+      <input matInput formControlName="direction" />
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Año de estreno</mat-label>
+      <input type="number" matInput formControlName="year" />
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>País de origen</mat-label>
+      <input
+        type="text"
+        matInput
+        formControlName="country"
+        [matAutocomplete]="countryAuto"
+      />
+      <mat-autocomplete #countryAuto="matAutocomplete">
+        @for (option of filteredCountries | async; track option) {
+          <mat-option [value]="option">{{ option }}</mat-option>
+        }
+      </mat-autocomplete>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Duración</mat-label>
+      <input matInput formControlName="duration" />
+      <span matTextSuffix>minutos</span>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Géneros</mat-label>
+      <input matInput formControlName="genre" />
+    </mat-form-field>
+    <button matButton="filled" type="submit" class="form-button">
+      Guardar
+    </button>
+  </form>
+</div>

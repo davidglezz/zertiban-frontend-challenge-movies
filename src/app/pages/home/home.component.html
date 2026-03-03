@@ -1,5 +1,7 @@
 <mat-toolbar>
-  <span class="app-name">Movies</span>
-  <button matButton="filled"><mat-icon>add</mat-icon> Add</button>
+  <span class="app-name">Películas</span>
+  <button matButton="filled" (click)="goToAdd()">
+    <mat-icon>add</mat-icon> Añadir película
+  </button>
 </mat-toolbar>
 <app-table></app-table>
