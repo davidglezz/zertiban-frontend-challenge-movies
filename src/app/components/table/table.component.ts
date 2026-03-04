@@ -7,12 +7,14 @@ import {
 } from '@angular/core';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatChipsModule } from '@angular/material/chips';
 import { ApiService } from '../../api/api.service';
 import { Movie } from '../../models/movies.model';
 import { Router } from '@angular/router';
+
 @Component({
   selector: 'app-table',
-  imports: [MatTableModule, MatSortModule],
+  imports: [MatTableModule, MatSortModule, MatChipsModule],
   templateUrl: './table.component.html',
   styleUrl: './table.component.scss',
   standalone: true,

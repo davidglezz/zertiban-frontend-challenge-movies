@@ -1,3 +1,20 @@
-.movies-table table {
+.movies-table {
+  overflow-x: auto;
   max-width: 100%;
+
+  .movies-table__duration {
+    text-align: right;
+    &::after {
+      content: ' min';
+      font-size: 0.9em;
+      color: #666;
+    }
+  }
+
+  tr {
+    cursor: pointer;
+    &:hover {
+      background-color: #f5f5f5;
+    }
+  }
 }
