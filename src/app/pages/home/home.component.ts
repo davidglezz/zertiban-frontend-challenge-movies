@@ -3,6 +3,7 @@ import { TableComponent } from '../../components/table/table.component';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
+import {MatSnackBar} from '@angular/material/snack-bar';
 import { MatDialog } from '@angular/material/dialog';
 import { AddMovieDialogComponent } from '../../components/add-movie/add-movie-dialog.component';
 import { MoviesService } from '../../services/movies.service';
@@ -19,6 +20,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 export class HomeComponent {
   moviesService = inject(MoviesService);
   dialog = inject(MatDialog);
+  snackBar = inject(MatSnackBar);
   isLoading = toSignal(this.moviesService.isLoading$, {
     requireSync: true,
   });
@@ -27,9 +29,12 @@ export class HomeComponent {
   });
   openAddMovieDialog() {
     const dialogRef = this.dialog.open(AddMovieDialogComponent);
-    dialogRef.afterClosed().subscribe((movie: Movie) => {
+    dialogRef.afterClosed().subscribe(async (movie: Movie) => {
       if (!movie) return;
-      this.moviesService.addMovie(movie);
+      await this.moviesService.addMovie(movie);
+      this.snackBar.open('Película añadida con exito', '', {
+        duration: 3000,
+      });
     });
   }
 }
