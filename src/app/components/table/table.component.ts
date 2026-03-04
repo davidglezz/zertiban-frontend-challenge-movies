@@ -1,8 +1,13 @@
-import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
-import { MatSort, Sort, MatSortModule } from '@angular/material/sort';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  ViewChild,
+  effect,
+} from '@angular/core';
+import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { ApiService } from '../../api/api.service';
-import { MoviesService } from '../../services/movies.service';
 import { Movie } from '../../models/movies.model';
 
 @Component({
@@ -15,20 +20,21 @@ import { Movie } from '../../models/movies.model';
   providers: [ApiService],
 })
 export class TableComponent {
-  displayedColumns: string[] = [
+  data = input<Movie[]>([]);
+  displayedColumns = input([
     'title',
     'country',
     'year',
     'genre',
     'duration',
     'direction',
-  ];
+  ]);
   dataSource = new MatTableDataSource<Movie>([]);
   @ViewChild(MatSort) sort!: MatSort;
 
-  constructor(private movieService: MoviesService) {
-    this.movieService.getMovies().subscribe((data) => {
-      this.dataSource.data = data;
+  constructor() {
+    effect(() => {
+      this.dataSource.data = this.data();
     });
   }
 

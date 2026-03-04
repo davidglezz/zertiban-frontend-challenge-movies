@@ -1,8 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TableComponent } from '../../components/table/table.component';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -20,18 +16,25 @@ import { Movie } from '../../models/movies.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent {
+  movies = signal<Movie[]>([]);
   constructor(
     private moviesService: MoviesService,
     private dialog: MatDialog,
-    private cdRef: ChangeDetectorRef,
-  ) {}
+  ) {
+    this.updateMovies();
+  }
   openAddMovieDialog() {
     const dialogRef = this.dialog.open(AddMovieDialogComponent);
-    dialogRef.afterClosed().subscribe((data: Movie) => {
-      if (!data) return;
-      this.moviesService.addMovie(data);
-      // this.moviesService.refreshMovies();
-      this.cdRef.detectChanges();
+    dialogRef.afterClosed().subscribe((movie: Movie) => {
+      if (!movie) return;
+      this.moviesService.addMovie(movie);
+      this.updateMovies();
+    });
+  }
+
+  private updateMovies() {
+    this.moviesService.getMovies().subscribe((data) => {
+      this.movies.set(data);
     });
   }
 }

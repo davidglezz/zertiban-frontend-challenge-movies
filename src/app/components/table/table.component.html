@@ -1,4 +1,9 @@
-<table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
+<table
+  mat-table
+  [dataSource]="dataSource"
+  matSort
+  class="mat-elevation-z8 movies-table"
+>
   <!-- ID Column -->
   <ng-container matColumnDef="id">
     <th
@@ -92,6 +97,6 @@
     <td mat-cell *matCellDef="let element">{{ element.title }}</td>
   </ng-container>
 
-  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-  <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  <tr mat-header-row *matHeaderRowDef="displayedColumns()"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns()"></tr>
 </table>
