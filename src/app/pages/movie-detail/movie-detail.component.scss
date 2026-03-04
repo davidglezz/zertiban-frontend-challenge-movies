@@ -1,0 +1,41 @@
+@use '@angular/material' as mat;
+
+.movie-detail {
+  &__card {
+    margin: auto;
+    max-width: 460px;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  &__list {
+    padding-left: 32px;
+  }
+
+  &__chip {
+    @include mat.chips-overrides(
+      (
+        container-height: 24px,
+      )
+    );
+  }
+
+  &__loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  &__alert {
+    margin-top: 32px;
+    padding: 16px 32px;
+    border: 2px solid var(--mat-sys-error);
+    border-radius: 4px;
+    background-color: var(--mat-sys-error-container);
+    color: var(--mat-sys-error);
+    display: inline-block;
+  }
+}
