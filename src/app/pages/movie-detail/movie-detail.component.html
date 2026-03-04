@@ -36,6 +36,9 @@
             }
           </mat-chip-set>
         </mat-list-item>
+        <mat-list-item
+          >ID: <strong>{{ movie()!.id }}</strong></mat-list-item
+        >
       </mat-list>
     } @else if (isLoading()) {
       <div class="movie-detail__loading">

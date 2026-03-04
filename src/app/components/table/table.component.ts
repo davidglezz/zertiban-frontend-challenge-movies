@@ -30,6 +30,7 @@ export class TableComponent {
     'genre',
     'duration',
     'direction',
+    'id',
   ]);
   dataSource = new MatTableDataSource<Movie>([]);
   @ViewChild(MatSort) sort!: MatSort;
