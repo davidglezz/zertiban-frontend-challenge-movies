@@ -9,7 +9,7 @@ import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { ApiService } from '../../api/api.service';
 import { Movie } from '../../models/movies.model';
-
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-table',
   imports: [MatTableModule, MatSortModule],
@@ -32,7 +32,7 @@ export class TableComponent {
   dataSource = new MatTableDataSource<Movie>([]);
   @ViewChild(MatSort) sort!: MatSort;
 
-  constructor() {
+  constructor(private router: Router) {
     effect(() => {
       this.dataSource.data = this.data();
     });
@@ -40,5 +40,9 @@ export class TableComponent {
 
   ngAfterViewInit() {
     this.dataSource.sort = this.sort;
+  }
+
+  viewMovieDetail(movie: Movie) {
+    this.router.navigate(['movie', movie.id]);
   }
 }

@@ -1,0 +1,30 @@
+<h1>
+  <a matIconButton routerLink="/" aria-label="Ir atrás a la lista de películas">
+    <mat-icon>arrow_back</mat-icon>
+  </a>
+  Detalles de la pelicula
+</h1>
+@if (movie()) {
+  <mat-list>
+    <mat-list-item
+      >Titulo: <strong>{{ movie()!.title }}</strong></mat-list-item
+    >
+    <mat-list-item
+      >Año: <strong>{{ movie()!.year }}</strong></mat-list-item
+    >
+    <mat-list-item
+      >Pais: <strong>{{ movie()!.country }}</strong></mat-list-item
+    >
+    <mat-list-item
+      >Género: <strong>{{ movie()!.genre }}</strong></mat-list-item
+    >
+    <mat-list-item
+      >Duración: <strong>{{ movie()!.duration }}</strong></mat-list-item
+    >
+    <mat-list-item
+      >Director: <strong>{{ movie()!.direction }}</strong></mat-list-item
+    >
+  </mat-list>
+} @else {
+  <p>Cargando...</p>
+}
