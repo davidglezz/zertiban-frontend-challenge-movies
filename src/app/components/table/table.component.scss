@@ -2,7 +2,12 @@
   overflow-x: auto;
   max-width: 100%;
 
-  .movies-table__duration {
+  &__loading {
+    position: absolute;
+    margin: -2px 0;
+  }
+
+  &__duration {
     text-align: right;
     &::after {
       content: ' min';
