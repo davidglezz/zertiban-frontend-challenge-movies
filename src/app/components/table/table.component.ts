@@ -8,13 +8,14 @@ import {
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatChipsModule } from '@angular/material/chips';
+import {MatProgressBarModule} from '@angular/material/progress-bar';
 import { ApiService } from '../../api/api.service';
 import { Movie } from '../../models/movies.model';
 import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-table',
-  imports: [MatTableModule, MatSortModule, MatChipsModule],
+  imports: [MatTableModule, MatSortModule, MatChipsModule, MatProgressBarModule],
   templateUrl: './table.component.html',
   styleUrl: './table.component.scss',
   standalone: true,
@@ -23,6 +24,7 @@ import { Router } from '@angular/router';
 })
 export class TableComponent {
   data = input<Movie[]>([]);
+  isLoading = input(false);
   displayedColumns = input([
     'title',
     'country',

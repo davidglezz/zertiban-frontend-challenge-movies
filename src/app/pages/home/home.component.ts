@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TableComponent } from '../../components/table/table.component';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -17,15 +17,14 @@ import { toSignal } from '@angular/core/rxjs-interop';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent {
-  movies;
-  constructor(
-    private moviesService: MoviesService,
-    private dialog: MatDialog,
-  ) {
-    this.movies = toSignal(this.moviesService.getMovies(), {
-      initialValue: [],
-    });
-  }
+  moviesService = inject(MoviesService);
+  dialog = inject(MatDialog);
+  isLoading = toSignal(this.moviesService.isLoading$, {
+    requireSync: true,
+  });
+  movies = toSignal(this.moviesService.getMovies(), {
+    requireSync: true,
+  });
   openAddMovieDialog() {
     const dialogRef = this.dialog.open(AddMovieDialogComponent);
     dialogRef.afterClosed().subscribe((movie: Movie) => {

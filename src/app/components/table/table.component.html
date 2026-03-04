@@ -1,4 +1,7 @@
 <div class="movies-table">
+  @if (isLoading()) {
+    <mat-progress-bar class="movies-table__loading" mode="indeterminate"></mat-progress-bar>
+  }
   <table
     mat-table
     [dataSource]="dataSource"
