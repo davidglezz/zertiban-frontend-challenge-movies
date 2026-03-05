@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from './pages/home/home.component';
-import { MovieDetailComponent } from './pages/movie-detail/movie-detail.component';
 
 export const routes: Routes = [
   // default route
@@ -9,8 +8,7 @@ export const routes: Routes = [
   { path: 'movie', redirectTo: '' },
   {
     path: 'movie/:id',
-    //loadComponent: () => import('./pages/movie-detail/movie-detail.component') as any,
-    component: MovieDetailComponent,
+    loadComponent: () => import('./pages/movie-detail/movie-detail.component').then(m => m.MovieDetailComponent),
   },
 
   // wildcard/fallback
