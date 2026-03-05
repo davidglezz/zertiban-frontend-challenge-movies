@@ -32,7 +32,14 @@ export class LocalDbService {
   }
 
   private getMoviesSync(): Movie[] {
-    const data = localStorage.getItem(STORAGE_KEY);
-    return data ? JSON.parse(data) : [];
+    try {
+      const serializedData = localStorage.getItem(STORAGE_KEY);
+      const data = serializedData ? JSON.parse(serializedData) : [];
+      return Array.isArray(data) ? data : [];
+    } catch {
+      // Error reading movies from localStorage. Clearing corrupted data.
+      localStorage.removeItem(STORAGE_KEY);
+      return [];
+    }
   }
 }
