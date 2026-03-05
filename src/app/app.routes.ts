@@ -8,7 +8,10 @@ export const routes: Routes = [
   { path: 'movie', redirectTo: '' },
   {
     path: 'movie/:id',
-    loadComponent: () => import('./pages/movie-detail/movie-detail.component').then(m => m.MovieDetailComponent),
+    loadComponent: () =>
+      import('./pages/movie-detail/movie-detail.component').then(
+        (m) => m.MovieDetailComponent,
+      ),
   },
 
   // wildcard/fallback
