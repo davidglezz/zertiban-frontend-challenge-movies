@@ -44,7 +44,6 @@ import { Movie } from '../../models/movies.model';
 export class AddMovieDialogComponent {
   private dialogRef = inject(MatDialogRef<AddMovieDialogComponent, Movie>);
   movieForm = new FormGroup({
-    id: new FormControl(''),
     country: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required],
@@ -88,10 +87,15 @@ export class AddMovieDialogComponent {
       this.movieForm.markAllAsTouched();
       return;
     }
-    const movieData = {
-      ...this.movieForm.value,
-      genre: (this.movieForm.value.genre ?? '').split(',').map((g) => g.trim()),
-    } as Movie;
+    const formValue = this.movieForm.getRawValue();
+    const movieData: Movie = {
+      ...formValue,
+      id: '',
+      genre: formValue.genre
+        .split(',')
+        .map((g) => g.trim())
+        .filter(Boolean),
+    };
     this.dialogRef.close(movieData);
   }
 
