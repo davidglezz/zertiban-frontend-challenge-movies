@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatIcon } from '@angular/material/icon';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -22,14 +22,14 @@ import { MatChipsModule } from '@angular/material/chips';
   templateUrl: './movie-detail.component.html',
   styleUrl: './movie-detail.component.scss',
 })
-export class MovieDetailComponent implements OnInit {
+export class MovieDetailComponent {
   private activatedRoute = inject(ActivatedRoute);
   private moviesService = inject(MoviesService);
 
   movie = signal<Movie | undefined>(undefined);
   isLoading = toSignal(this.moviesService.isLoading$);
 
-  ngOnInit() {
+  constructor() {
     const movieId = this.activatedRoute.snapshot.paramMap.get('id');
     this.moviesService.getMovies().subscribe((movies) => {
       this.movie.set(movies.find((m) => m.id === movieId));
