@@ -10,9 +10,16 @@ import { MoviesService } from '../../services/movies.service';
 import { Movie } from '../../models/movies.model';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
+import { AlertComponent } from '../../components/alert/alert.component';
 @Component({
   selector: 'app-home',
-  imports: [TableComponent, MatToolbarModule, MatButtonModule, MatIconModule],
+  imports: [
+    TableComponent,
+    MatToolbarModule,
+    MatButtonModule,
+    MatIconModule,
+    AlertComponent,
+  ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -5,9 +5,9 @@
   </button>
 </mat-toolbar>
 @if (hasError()) {
-  <p class="error-message">
+  <app-alert>
     Error al cargar las películas. Por favor, inténtalo de nuevo más tarde.
-  </p>
+  </app-alert>
 } @else {
   <app-table
     [data]="movies()"

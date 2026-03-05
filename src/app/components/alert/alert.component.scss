@@ -1,0 +1,9 @@
+.alert {
+  margin: 32px 16px;
+  padding: 16px 32px;
+  border: 2px solid var(--mat-sys-error);
+  border-radius: 4px;
+  background-color: var(--mat-sys-error-container);
+  color: var(--mat-sys-error);
+  display: inline-block;
+}

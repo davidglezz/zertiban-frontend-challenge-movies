@@ -13,6 +13,7 @@ import { Movie } from '../../models/movies.model';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatButtonModule } from '@angular/material/button';
 import { MatChipsModule } from '@angular/material/chips';
+import { AlertComponent } from '../../components/alert/alert.component';
 
 @Component({
   selector: 'app-movie-detail',
@@ -23,6 +24,7 @@ import { MatChipsModule } from '@angular/material/chips';
     MatProgressSpinnerModule,
     MatButtonModule,
     MatChipsModule,
+    AlertComponent,
   ],
   templateUrl: './movie-detail.component.html',
   styleUrl: './movie-detail.component.scss',
