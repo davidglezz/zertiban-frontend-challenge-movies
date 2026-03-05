@@ -117,6 +117,9 @@
       mat-row
       *matRowDef="let movie; columns: displayedColumns()"
       (click)="selectMovie(movie)"
+      (keydown.enter)="selectMovie(movie)"
+      tabindex="0"
+      role="link"
     ></tr>
   </table>
 </div>
