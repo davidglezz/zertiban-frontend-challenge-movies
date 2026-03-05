@@ -60,7 +60,7 @@
     </mat-form-field>
     <mat-form-field>
       <mat-label>Duración</mat-label>
-      <input matInput formControlName="duration" />
+      <input type="number" matInput formControlName="duration" />
       <span matTextSuffix>minutos</span>
       @if (invalidField('duration')) {
         @if (movieForm.get('duration')!.hasError('required')) {
