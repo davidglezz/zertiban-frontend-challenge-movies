@@ -52,11 +52,11 @@ export class MoviesService {
   }
 
   public async addMovie(movie: Movie) {
-    const movieWithId = { ...movie, id: createId(movie) };
+    const movieWithId: Movie = { ...movie, id: createId(movie) };
     // Optimistic update
     this.movies$.next([...this.movies$.getValue(), movieWithId]);
-    // The real/persistent update
-    await this.localDb.saveMovie({ ...movie, id: createId(movie) });
+    // Persist to local storage
+    await this.localDb.saveMovie(movieWithId);
     this.updateMovies();
   }
 }
