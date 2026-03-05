@@ -1,5 +1,7 @@
 # Zertiban Frontend Challenge — "Películas"
 
+> Para ver la descripción del desafío, consulte [CHALLENGE.md](./CHALLENGE.md). Este README se centra en la solución implementada.
+
 Aplicación frontend SPA desarrollada con **Angular 21**, **Angular Material 3** y **Reactive Forms** centrada en la visualización y gestión de un catálogo de películas. Para ello, la app consume un servicio simulado de películas y permite visualizarlas en una tabla interactiva, añadir nuevas películas mediante un formulario con validaciones y consultar el detalle de cada una. Los datos añadidos por el usuario persisten entre recargas gracias a `localStorage`.
 
 ## Funcionalidades
