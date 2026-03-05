@@ -23,9 +23,9 @@ export class HomeComponent {
   private dialog = inject(MatDialog);
   private snackBar = inject(MatSnackBar);
 
-  isLoading = toSignal(this.moviesService.isLoading$, { requireSync: true });
+  isLoading = toSignal(this.moviesService.isLoading(), { requireSync: true });
   movies = toSignal(this.moviesService.getMovies(), { requireSync: true });
-  hasError = toSignal(this.moviesService.error$, { requireSync: true });
+  hasError = toSignal(this.moviesService.hasError(), { requireSync: true });
   openAddMovieDialog() {
     const dialogRef = this.dialog.open(AddMovieDialogComponent);
     dialogRef.afterClosed().subscribe(async (movie: Movie) => {

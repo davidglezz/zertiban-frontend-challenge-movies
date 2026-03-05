@@ -33,7 +33,7 @@ export class MovieDetailComponent {
   private moviesService = inject(MoviesService);
 
   movie = signal<Movie | undefined>(undefined);
-  isLoading = toSignal(this.moviesService.isLoading$);
+  isLoading = toSignal(this.moviesService.isLoading(), { requireSync: true });
 
   constructor() {
     const movieId = this.activatedRoute.snapshot.paramMap.get('id');

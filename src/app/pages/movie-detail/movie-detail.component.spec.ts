@@ -21,12 +21,13 @@ describe('MovieDetailComponent', () => {
   beforeEach(async () => {
     const moviesServiceSpy = jasmine.createSpyObj('MoviesService', [
       'getMovies',
+      'isLoading',
+      'hasError',
       'addMovie',
-      'updateMovie',
-      'deleteMovie',
     ]);
-    moviesServiceSpy.isLoading$ = of(false);
     moviesServiceSpy.getMovies.and.returnValue(of([mockMovie]));
+    moviesServiceSpy.isLoading.and.returnValue(of(false));
+    moviesServiceSpy.hasError.and.returnValue(of(false));
 
     const routerSpy = jasmine.createSpyObj('Router', ['navigate']);
 

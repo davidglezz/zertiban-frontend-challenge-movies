@@ -20,10 +20,9 @@ export class MoviesService {
   private api = inject(ApiService);
   private localDb = inject(LocalDbService);
 
-  movies$ = new BehaviorSubject<Movie[]>([]);
-  isLoading$ = new BehaviorSubject<boolean>(false);
-
-  error$ = new BehaviorSubject<boolean>(false);
+  private movies$ = new BehaviorSubject<Movie[]>([]);
+  private isLoading$ = new BehaviorSubject<boolean>(false);
+  private hasError$ = new BehaviorSubject<boolean>(false);
 
   constructor() {
     this.updateMovies();
@@ -33,13 +32,21 @@ export class MoviesService {
     return this.movies$;
   }
 
+  public isLoading(): Observable<boolean> {
+    return this.isLoading$;
+  }
+
+  public hasError(): Observable<boolean> {
+    return this.hasError$;
+  }
+
   public updateMovies() {
     this.isLoading$.next(true);
-    this.error$.next(false);
+    this.hasError$.next(false);
     forkJoin({
       api: this.api.getData().pipe(
         catchError(() => {
-          this.error$.next(true);
+          this.hasError$.next(true);
           return of([]);
         }),
         map(toMovieArray),
