@@ -1,5 +1,13 @@
 import { inject, Injectable } from '@angular/core';
-import { BehaviorSubject, forkJoin, from, map, Observable } from 'rxjs';
+import {
+  BehaviorSubject,
+  catchError,
+  forkJoin,
+  from,
+  map,
+  Observable,
+  of,
+} from 'rxjs';
 
 import { Movie } from '../models/movies.model';
 import { ApiService, ApiServiceMovie } from '../api/api.service';
@@ -15,6 +23,8 @@ export class MoviesService {
   movies$ = new BehaviorSubject<Movie[]>([]);
   isLoading$ = new BehaviorSubject<boolean>(false);
 
+  error$ = new BehaviorSubject<boolean>(false);
+
   constructor() {
     this.updateMovies();
   }
@@ -25,8 +35,15 @@ export class MoviesService {
 
   public updateMovies() {
     this.isLoading$.next(true);
+    this.error$.next(false);
     forkJoin({
-      api: this.api.getData().pipe(map(toMovieArray)),
+      api: this.api.getData().pipe(
+        catchError(() => {
+          this.error$.next(true);
+          return of([]);
+        }),
+        map(toMovieArray),
+      ),
       local: from(this.localDb.getMovies()),
     }).subscribe(({ api, local }) => {
       this.movies$.next([...api, ...local]);

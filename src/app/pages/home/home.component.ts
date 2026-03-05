@@ -19,16 +19,14 @@ import { Router } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent {
-  moviesService = inject(MoviesService);
-  router = inject(Router);
-  dialog = inject(MatDialog);
-  snackBar = inject(MatSnackBar);
-  isLoading = toSignal(this.moviesService.isLoading$, {
-    requireSync: true,
-  });
-  movies = toSignal(this.moviesService.getMovies(), {
-    requireSync: true,
-  });
+  private moviesService = inject(MoviesService);
+  private router = inject(Router);
+  private dialog = inject(MatDialog);
+  private snackBar = inject(MatSnackBar);
+
+  isLoading = toSignal(this.moviesService.isLoading$, { requireSync: true });
+  movies = toSignal(this.moviesService.getMovies(), { requireSync: true });
+  hasError = toSignal(this.moviesService.error$, { requireSync: true });
   openAddMovieDialog() {
     const dialogRef = this.dialog.open(AddMovieDialogComponent);
     dialogRef.afterClosed().subscribe(async (movie: Movie) => {

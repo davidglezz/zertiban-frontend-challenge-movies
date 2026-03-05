@@ -4,8 +4,14 @@
     <mat-icon>add</mat-icon> Añadir película
   </button>
 </mat-toolbar>
-<app-table
-  [data]="movies()"
-  [isLoading]="isLoading()"
-  (movieSelected)="viewMovieDetail($event)"
-></app-table>
+@if (hasError()) {
+  <p class="error-message">
+    Error al cargar las películas. Por favor, inténtalo de nuevo más tarde.
+  </p>
+} @else {
+  <app-table
+    [data]="movies()"
+    [isLoading]="isLoading()"
+    (movieSelected)="viewMovieDetail($event)"
+  ></app-table>
+}

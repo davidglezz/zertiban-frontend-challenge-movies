@@ -4,6 +4,8 @@
       class="movies-table__loading"
       mode="indeterminate"
     ></mat-progress-bar>
+  } @else if (data().length === 0) {
+    <p>No hay películas disponibles.</p>
   }
   <table
     mat-table
