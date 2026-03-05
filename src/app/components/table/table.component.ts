@@ -23,7 +23,6 @@ import { Movie } from '../../models/movies.model';
   ],
   templateUrl: './table.component.html',
   styleUrl: './table.component.scss',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TableComponent implements AfterViewInit {

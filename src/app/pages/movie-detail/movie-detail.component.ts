@@ -21,7 +21,6 @@ import { MatChipsModule } from '@angular/material/chips';
   ],
   templateUrl: './movie-detail.component.html',
   styleUrl: './movie-detail.component.scss',
-  standalone: true,
 })
 export class MovieDetailComponent implements OnInit {
   private activatedRoute = inject(ActivatedRoute);

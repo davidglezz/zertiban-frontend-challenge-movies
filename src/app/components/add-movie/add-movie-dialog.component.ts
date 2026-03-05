@@ -40,7 +40,6 @@ import { Movie } from '../../models/movies.model';
   ],
   templateUrl: './add-movie-dialog.component.html',
   styleUrl: './add-movie-dialog.component.scss',
-  standalone: true,
 })
 export class AddMovieDialogComponent {
   private dialogRef = inject(MatDialogRef<AddMovieDialogComponent, Movie>);

@@ -15,7 +15,6 @@ import { Router } from '@angular/router';
   imports: [TableComponent, MatToolbarModule, MatButtonModule, MatIconModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent {
