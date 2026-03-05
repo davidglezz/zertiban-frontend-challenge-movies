@@ -11,8 +11,8 @@ export function getCountries(lang = 'en'): string[] {
   const countryNames = new Set<string>();
   for (let i = A; i <= Z; ++i) {
     for (let j = A; j <= Z; ++j) {
-      let code = String.fromCharCode(i) + String.fromCharCode(j);
-      let name = intlCountryName.of(code);
+      const code = String.fromCharCode(i) + String.fromCharCode(j);
+      const name = intlCountryName.of(code);
       if (name && name !== code) {
         countryNames.add(name);
       }

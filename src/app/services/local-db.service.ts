@@ -7,8 +7,6 @@ const STORAGE_KEY = 'movies';
   providedIn: 'root',
 })
 export class LocalDbService {
-  constructor() {}
-
   async saveMovie(movie: Movie): Promise<void> {
     const movies = this.getMoviesSync();
     const index = movies.findIndex((m) => m.id === movie.id);

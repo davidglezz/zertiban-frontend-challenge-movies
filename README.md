@@ -5,6 +5,7 @@ Aplicación frontend SPA desarrollada con **Angular 21**, **Angular Material 3**
 ## Funcionalidades
 
 ### Tabla de películas
+
 - Tabla con Angular Material que muestra todas las columnas del modelo: título, director/a, año, géneros, país y duración.
 - Todas las columnas son **ordenables** mediante `MatSort`.
 - Los géneros se muestran como chips (`MatChips`).
@@ -12,6 +13,7 @@ Aplicación frontend SPA desarrollada con **Angular 21**, **Angular Material 3**
 - Al hacer click en una fila navega a la pantalla de detalle.
 
 ### Añadir película
+
 - Botón "Añadir película" que abre un diálogo modal (`MatDialog`).
 - Formulario reactivo con validaciones de campos como obligatorios, valor mínimo y máximo.
 - **Autocompletado de país** con nombres localizados en español (generados con `Intl.DisplayNames`).
@@ -19,20 +21,20 @@ Aplicación frontend SPA desarrollada con **Angular 21**, **Angular Material 3**
 - Actualización optimista de la UI y feedback de confirmación con `MatSnackBar`.
 
 ### Detalle de película
+
 - Pantalla dedicada con la información completa de la película seleccionada.
 - Botón para volver a la vista principal.
 - Gestión de estados de carga y error.
 
 ### Persistencia de datos
+
 - Se añade otra fuente de datos que usa `localStorage`. El servicio `MoviesService` se encarga de fusionar los datos de las 2 fuentes (API+Local).
 - Servicio `LocalDbService` con interfaz async preparada para migrar a IndexedDB u otro.
-
 
 ## Requisitos previos
 
 - [Node.js](https://nodejs.org/) >= 24.x
 - [Angular CLI](https://angular.dev/tools/cli) v21
-
 
 ## Instalación
 
@@ -42,24 +44,25 @@ cd zertiban-frontend-challenge-movies
 npm install
 ```
 
-
 ## Scripts disponibles
 
-| Comando                | Descripción                              |
-| ---------------------- | ---------------------------------------- |
-| `npm start`            | Servidor de desarrollo (`ng serve`)      |
-| `npm run build`        | Build de producción                      |
-| `npm run watch`        | Build en modo watch (desarrollo)         |
-| `npm test`             | Ejecutar tests unitarios.                |
-| `npm run lint`         | Análisis estático con autocorrección     |
-| `npm run lint:check`   | Comprobación de código con ESLint        |
-| `npm run format`       | Formateo de código con Prettier          |
-| `npm run format:check` | Comprobación de formateo con Prettier    |
+| Comando                | Descripción                           |
+| ---------------------- | ------------------------------------- |
+| `npm start`            | Servidor de desarrollo (`ng serve`)   |
+| `npm run build`        | Build de producción                   |
+| `npm run watch`        | Build en modo watch (desarrollo)      |
+| `npm test`             | Ejecutar tests unitarios.             |
+| `npm run lint`         | Análisis estático con autocorrección  |
+| `npm run lint:check`   | Comprobación de código con ESLint     |
+| `npm run format`       | Formateo de código con Prettier       |
+| `npm run format:check` | Comprobación de formateo con Prettier |
 
 ---
 
 ## Estructura del proyecto
+
 y resumen de lo que hace cada archivo:
+
 ```
 src/
 ├── app/
@@ -106,6 +109,6 @@ Test unitarios basicos segun el estándar de Angular. Para ejecutarlos, utiliza 
 npm test
 ```
 
-
 ## CI
+
 El proyecto incluye varios workflow de Github Actions para ejecutar los tests, lint y comprobacion de formateo para asegurar la calidad del código en cada pull request.

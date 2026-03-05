@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -43,6 +43,7 @@ import { Movie } from '../../models/movies.model';
   standalone: true,
 })
 export class AddMovieDialogComponent {
+  private dialogRef = inject(MatDialogRef<AddMovieDialogComponent, Movie>);
   movieForm = new FormGroup({
     id: new FormControl(''),
     country: new FormControl('', {
@@ -76,7 +77,7 @@ export class AddMovieDialogComponent {
   });
   countries: string[] = getCountries('es');
   filteredCountries: Observable<string[]>;
-  constructor(private dialogRef: MatDialogRef<AddMovieDialogComponent, Movie>) {
+  constructor() {
     this.filteredCountries = this.movieForm.get('country')!.valueChanges.pipe(
       startWith(''),
       map((value) => this.filterCountries(value || '')),

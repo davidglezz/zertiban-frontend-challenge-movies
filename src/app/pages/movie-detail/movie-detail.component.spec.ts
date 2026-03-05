@@ -17,8 +17,6 @@ const mockMovie: Movie = {
 
 describe('MovieDetailComponent', () => {
   let fixture: ComponentFixture<MovieDetailComponent>;
-  let moviesService: jasmine.SpyObj<MoviesService>;
-  let router: jasmine.SpyObj<Router>;
 
   beforeEach(async () => {
     const moviesServiceSpy = jasmine.createSpyObj('MoviesService', [
@@ -56,10 +54,6 @@ describe('MovieDetailComponent', () => {
       ],
     }).compileComponents();
 
-    moviesService = TestBed.inject(
-      MoviesService,
-    ) as jasmine.SpyObj<MoviesService>;
-    router = TestBed.inject(Router) as jasmine.SpyObj<Router>;
     fixture = TestBed.createComponent(MovieDetailComponent);
   });
 
