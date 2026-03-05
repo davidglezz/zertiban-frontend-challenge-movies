@@ -7,7 +7,9 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "format": "prettier --write .",
-    "lint": "ng lint"
+    "format:check": "prettier --check .",
+    "lint": "ng lint --fix",
+    "lint:check": "ng lint"
   },
   "private": true,
   "dependencies": {
