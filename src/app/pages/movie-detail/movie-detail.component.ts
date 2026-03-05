@@ -1,5 +1,10 @@
-import { Component, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  signal,
+} from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { MatIcon } from '@angular/material/icon';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatListModule } from '@angular/material/list';
@@ -21,6 +26,7 @@ import { MatChipsModule } from '@angular/material/chips';
   ],
   templateUrl: './movie-detail.component.html',
   styleUrl: './movie-detail.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MovieDetailComponent {
   private activatedRoute = inject(ActivatedRoute);
@@ -31,8 +37,11 @@ export class MovieDetailComponent {
 
   constructor() {
     const movieId = this.activatedRoute.snapshot.paramMap.get('id');
-    this.moviesService.getMovies().subscribe((movies) => {
-      this.movie.set(movies.find((m) => m.id === movieId));
-    });
+    this.moviesService
+      .getMovies()
+      .pipe(takeUntilDestroyed())
+      .subscribe((movies) => {
+        this.movie.set(movies.find((m) => m.id === movieId));
+      });
   }
 }

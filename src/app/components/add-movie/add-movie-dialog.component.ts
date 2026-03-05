@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -40,6 +40,7 @@ import { Movie } from '../../models/movies.model';
   ],
   templateUrl: './add-movie-dialog.component.html',
   styleUrl: './add-movie-dialog.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AddMovieDialogComponent {
   private dialogRef = inject(MatDialogRef<AddMovieDialogComponent, Movie>);
