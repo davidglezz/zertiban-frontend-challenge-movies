@@ -9,6 +9,7 @@ import { AddMovieDialogComponent } from '../../components/add-movie/add-movie-di
 import { MoviesService } from '../../services/movies.service';
 import { Movie } from '../../models/movies.model';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-home',
   imports: [TableComponent, MatToolbarModule, MatButtonModule, MatIconModule],
@@ -19,6 +20,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 })
 export class HomeComponent {
   moviesService = inject(MoviesService);
+  router = inject(Router);
   dialog = inject(MatDialog);
   snackBar = inject(MatSnackBar);
   isLoading = toSignal(this.moviesService.isLoading$, {
@@ -36,5 +38,9 @@ export class HomeComponent {
         duration: 3000,
       });
     });
+  }
+
+  viewMovieDetail(movie: Movie) {
+    this.router.navigate(['movie', movie.id]);
   }
 }

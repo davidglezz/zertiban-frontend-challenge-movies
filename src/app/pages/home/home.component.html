@@ -4,4 +4,8 @@
     <mat-icon>add</mat-icon> Añadir película
   </button>
 </mat-toolbar>
-<app-table [data]="movies()" [isLoading]="isLoading()"></app-table>
+<app-table
+  [data]="movies()"
+  [isLoading]="isLoading()"
+  (movieSelected)="viewMovieDetail($event)"
+></app-table>

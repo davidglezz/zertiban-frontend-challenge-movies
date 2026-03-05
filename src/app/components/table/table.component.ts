@@ -5,15 +5,13 @@ import {
   ViewChild,
   effect,
   AfterViewInit,
-  inject,
+  output,
 } from '@angular/core';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { ApiService } from '../../api/api.service';
 import { Movie } from '../../models/movies.model';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-table',
@@ -27,10 +25,9 @@ import { Router } from '@angular/router';
   styleUrl: './table.component.scss',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [ApiService],
 })
 export class TableComponent implements AfterViewInit {
-  private router = inject(Router);
+  movieSelected = output<Movie>();
   data = input<Movie[]>([]);
   isLoading = input(false);
   displayedColumns = input([
@@ -55,7 +52,7 @@ export class TableComponent implements AfterViewInit {
     this.dataSource.sort = this.sort;
   }
 
-  viewMovieDetail(movie: Movie) {
-    this.router.navigate(['movie', movie.id]);
+  selectMovie(movie: Movie) {
+    this.movieSelected.emit(movie);
   }
 }
